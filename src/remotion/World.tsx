@@ -103,7 +103,7 @@ export const World: React.FC<Props> = ({ spec, gf, start, dur, talker, uid, pipO
         <env.Front frame={gf} night={night} />
         {rafiNight && (
           <g>
-            <rect width={1920} height={1080} fill="#5a67a8" style={{ mixBlendMode: "multiply" }} opacity={0.92} />
+            <rect width={1920} height={1080} fill="#4b5a9c" style={{ mixBlendMode: "multiply" }} opacity={0.9} />
             <radialGradient id={`lamp-${uid}`}><stop offset="0" stopColor="#ffc46a" stopOpacity={0.55} /><stop offset="1" stopColor="#ffc46a" stopOpacity={0} /></radialGradient>
             <circle cx={placed[0]?.x ?? 960} cy={640} r={620} fill={`url(#lamp-${uid})`} style={{ mixBlendMode: "screen" }} />
           </g>

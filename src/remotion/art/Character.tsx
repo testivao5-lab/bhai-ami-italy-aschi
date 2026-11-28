@@ -21,7 +21,7 @@ export const DESIGNS: Record<CharId, Design> = {
   manager: { skin: "#dfb08b", shade: "#c0906b", hair: "#4a3a30", hairStyle: "neat", top: "#f1efe9", top2: "#26262c", headRx: 100, headRy: 112, half: 180, brow: "#4a3a30", outfit: "vest", mustache: true, age: 1 },
 };
 
-const U = 168, F = 162; // upper arm / forearm length
+const U = 138, F = 134; // upper arm / forearm length
 const ik = (sx: number, sy: number, tx: number, ty: number, sign: 1 | -1) => {
   const dx = tx - sx, dy = ty - sy;
   const d = Math.min(Math.hypot(dx, dy), U + F - 2);
@@ -61,7 +61,7 @@ export const Character: React.FC<CharProps> = ({
   let phone: "ear" | "chest" | null = null;
   switch (pose) {
     case "gesture": r.x = 135 + gx(1); r.y = -150 + gy(1) - gs * 40; l.x = -135 + gx(2); l.y = -120 + gy(2); break;
-    case "phoneEar": r.x = 122; r.y = -418 + breathe; l.x = -70; l.y = -70; phone = "ear"; break;
+    case "phoneEar": r.x = 118; r.y = -402 + breathe; l.x = -70; l.y = -70; phone = "ear"; break;
     case "phoneChest": r.x = 44; r.y = -178 + breathe; l.x = -44; l.y = -172 + breathe; phone = "chest"; break;
     case "chestHold": r.x = 34; r.y = -150 + breathe; l.x = -30; l.y = -140 + breathe; phone = "chest"; break;
     case "handsLap": r.x = 56; r.y = -52; l.x = -56; l.y = -48; break;
@@ -74,7 +74,7 @@ export const Character: React.FC<CharProps> = ({
     case "hang": r.x = 165 + sway * 2; r.y = -30; l.x = -165 - sway * 2; l.y = -30; break;
     default: r.x = 150 + sway * 2; r.y = -46 + breathe; l.x = -150 - sway * 2; l.y = -46 + breathe;
   }
-  const aR = ik(d.half - 14, shY + 14, r.x, r.y, -1);
+  const aR = ik(d.half - 14, shY + 14, r.x, r.y, pose === "phoneEar" ? 1 : -1);
   const aL = ik(-(d.half - 14), shY + 14, l.x, l.y, 1);
 
   // ---- face
@@ -206,9 +206,9 @@ export const Character: React.FC<CharProps> = ({
 
   const Arm = (a: { ex: number; ey: number; hx: number; hy: number }, sx: number, sy: number, showHand = true) => (
     <g>
-      <path d={`M ${sx},${sy} L ${a.ex},${a.ey} L ${a.hx},${a.hy}`} stroke={d.top} strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <path d={`M ${sx},${sy} L ${a.ex},${a.ey} L ${a.hx},${a.hy}`} stroke="#00000022" strokeWidth={66} strokeLinecap="round" strokeLinejoin="round" fill="none" transform="translate(4,6)" opacity={0.25} />
-      <path d={`M ${a.ex + (a.hx - a.ex) * 0.55},${a.ey + (a.hy - a.ey) * 0.55} L ${a.hx},${a.hy}`} stroke={d.skin} strokeWidth={50} strokeLinecap="round" fill="none" />
+      <path d={`M ${sx},${sy} L ${a.ex},${a.ey} L ${a.hx},${a.hy}`} stroke={d.top} strokeWidth={58} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d={`M ${sx},${sy} L ${a.ex},${a.ey} L ${a.hx},${a.hy}`} stroke="#00000022" strokeWidth={58} strokeLinecap="round" strokeLinejoin="round" fill="none" transform="translate(4,6)" opacity={0.25} />
+      <path d={`M ${a.ex + (a.hx - a.ex) * 0.55},${a.ey + (a.hy - a.ey) * 0.55} L ${a.hx},${a.hy}`} stroke={d.skin} strokeWidth={44} strokeLinecap="round" fill="none" />
       {showHand && <circle cx={a.hx} cy={a.hy} r={29} fill={d.skin} stroke="#00000030" strokeWidth={2} />}
     </g>
   );
